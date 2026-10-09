@@ -1,0 +1,12 @@
+[package]
+name = "backup-crypto"
+version = "0.1.0"
+edition = "2021"
+description = "sec-012: backup encryption — directory archives sealed with cute-e2ee secretbox; restore verifies per-file hashes"
+
+[dependencies]
+cute-e2ee = { path = "../cute-e2ee" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+walkdir = "2"
