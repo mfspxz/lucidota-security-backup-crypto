@@ -12,6 +12,8 @@ use std::path::{Path, PathBuf};
 use thiserror::Error;
 use walkdir::WalkDir;
 
+pub mod organelle;
+
 #[derive(Error, Debug)]
 pub enum BackupError {
     #[error("crypto: {0}")]
