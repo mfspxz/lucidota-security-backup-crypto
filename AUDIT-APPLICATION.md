@@ -59,3 +59,14 @@ None. No standing findings.
 
 ## Re-attack wave, lane 2 (2026-10-10)
 Mutated re-attack (redteam/tests/reattack_wave2.rs): A11 corruption HELD — 5/5 variants rejected (first/last byte, half-truncate, empty blob, wrong key); AEAD fail-closed.
+
+## BRUTAL-AUDIT ROLLOUT ROUND 2 — LANE 1 (2026-10-10)
+
+**Scope:** resolve organelle-host/hmac build collision + CallOk API fallout.
+**Pin strategy:** hmac 0.12.1 estate-wide — see `~/workspace/dogfood/audit/rollout/HMAC-PIN-STRATEGY.md`.
+
+**This repo:**
+- Commit(s): 9acf2f3
+- Tests: 10/10
+- Change: CallOk API: X[".."] => X.output[".."].
+- Method: mechanical, test-only, zero behavior change. Selective staging; lane WIP (if any) left untouched.
