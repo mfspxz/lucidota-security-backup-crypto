@@ -209,8 +209,8 @@ mod tests {
                 serde_json::json!({"src_dir": src.to_string_lossy(), "key_b64": key_b64}),
             )
             .expect("backup");
-        let blob_b64 = b["blob_b64"].as_str().unwrap().to_string();
-        assert!(b["blob_bytes"].as_u64().unwrap() > 0);
+        let blob_b64 = b.output["blob_b64"].as_str().unwrap().to_string();
+        assert!(b.output["blob_bytes"].as_u64().unwrap() > 0);
 
         // restore without the capability is denied at the host boundary
         assert!(host
@@ -231,7 +231,7 @@ mod tests {
                 serde_json::json!({"blob_b64": blob_b64, "key_b64": key_b64, "dest_dir": dest.to_string_lossy()}),
             )
             .expect("restore");
-        assert_eq!(r["file_count"], serde_json::json!(1));
+        assert_eq!(r.output["file_count"], serde_json::json!(1));
         assert_eq!(
             std::fs::read(dest.join("note.txt")).unwrap(),
             b"back me up".to_vec()
